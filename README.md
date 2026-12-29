@@ -4,7 +4,7 @@ Offline-first CA Foundation tracker with YPT screenshot OCR, 9h+ Iron Streak dis
 
 ## Direct Android APK Download
 
-- **[Direct Download: CA-Command-Center.apk (198 KB)](https://raw.githubusercontent.com/lavhekary/ca-command-center/main/CA-Command-Center.apk)**
+- **[Direct Download: CA-Command-Center.apk (212 KB)](https://lavhekary.github.io/ca-command-center/CA-Command-Center-v1.0.1.apk)**
 - **[Mobile Download Page](https://lavhekary.github.io/ca-command-center/download.html)**
 - **[Live Web App (PWA)](https://lavhekary.github.io/ca-command-center/)**
 
@@ -15,6 +15,6 @@ Offline-first CA Foundation tracker with YPT screenshot OCR, 9h+ Iron Streak dis
 
 ### APK Details
 - **Package:** `com.cacommandcenter.app`
-- **Version:** `1.0.0` (Android 7.0 – Android 16)
-- **SHA-256:** `c9163a5b78dbc19f6765baad170fc695f347d2c045bdf4a593cc15f6677809d5`
+- **Version:** `1.0.1` (Android 7.0 – Android 16)
+- **SHA-256:** `92729d8e2421934a22648164bd944b012c8c7da3ebc9a9c1713d3b91ea264697`
 - **Zero backend servers & zero API keys** — all data stays on your device (`localStorage` + JSON backup export/import).
