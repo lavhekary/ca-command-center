@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f17" />
+  <meta name="description" content="CA Command Center — Offline-first CA Foundation tracker with YPT screenshot OCR, 9h+ discipline streaks, ICAI New Scheme syllabus, mock test 40/50% evaluator, and 90-day heatmap." />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CA Tracker" />
+  <title>CA Command Center — CA Foundation Tracker</title>
+
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230b0f17'/%3E%3Crect x='11' y='11' width='170' height='170' rx='33' fill='%23111827' stroke='%231e293b' stroke-width='4'/%3E%3Ccircle cx='96' cy='96' r='63' fill='none' stroke='%231e293b' stroke-width='10'/%3E%3Cpath d='M96 33 A63 63 0 1 1 38 122' fill='none' stroke='%2310b981' stroke-width='10' stroke-linecap='round'/%3E%3Ctext x='96' y='107' text-anchor='middle' font-family='system-ui,sans-serif' font-size='51' font-weight='800' fill='%23f8fafc'%3ECA%3C/text%3E%3Ctext x='96' y='133' text-anchor='middle' font-family='ui-monospace,monospace' font-size='14' font-weight='700' fill='%2310b981'%3E9H%2B%3C/text%3E%3C/svg%3E" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <!-- Single allowed external script: Tesseract.js v5 with graceful offline fallback -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"
+    defer
+    onerror="window.__tesseractLoadFailed = true;"
+  ></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Persistent Header -->
+    <header class="app-header" id="appHeader">
+      <div class="header-inner">
+        <div class="header-top-row">
+          <div class="brand">
+            <svg class="brand-icon" viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+              <rect width="40" height="40" rx="10" fill="#111827" stroke="#1e293b" stroke-width="1.5"/>
+              <circle cx="20" cy="20" r="13" fill="none" stroke="#1e293b" stroke-width="3"/>
+              <path d="M20 7 A13 13 0 1 1 8.5 26" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+              <text x="20" y="23.5" text-anchor="middle" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#f8fafc">CA</text>
+            </svg>
+            <div class="brand-copy">
+              <h1 class="brand-title">CA Command Center</h1>
+              <span class="brand-sub" id="todayDateLabel">First Attempt • 9h+ Daily</span>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="btn btn-ghost btn-sm header-btn" id="exportBackupBtn" title="Export Backup (.json)" aria-label="Export Backup JSON">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span class="btn-label-desktop">Export</span>
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm header-btn" id="importBackupBtn" title="Import Backup (.json)" aria-label="Import Backup JSON">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span class="btn-label-desktop">Import</span>
+            </button>
+            <input type="file" id="importBackupInput" accept=".json,application/json" hidden />
+            <button type="button" class="btn btn-ghost btn-sm header-btn" id="openSettingsBtn" title="Settings, Reminders &amp; Backup" aria-label="Open Settings and Reminders">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              <span class="btn-label-desktop">Settings</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="header-metrics-row" role="status" aria-live="polite">
+          <label class="metric-chip metric-exam" for="targetExamDate">
+            <span class="metric-kicker">Exam</span>
+            <input type="date" id="targetExamDate" class="header-date-input" value="2027-06-20" aria-label="Target Exam Date" />
+            <span class="badge badge-blue tabular" id="daysLeftBadge">— d</span>
+          </label>
+
+          <div class="metric-chip" title="Overall ICAI CA Foundation syllabus progress">
+            <span class="metric-kicker">Syllabus</span>
+            <strong class="metric-val tabular" id="headerSyllabusPct">0.0%</strong>
+          </div>
+
+          <div class="metric-chip metric-streak" title="Consecutive days with 540+ logged minutes (9h+)">
+            <span class="metric-kicker">9h+ Streak</span>
+            <strong class="metric-val tabular text-emerald" id="headerStreak">0d</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs: Top bar on Desktop (>=768px), Fixed bottom bar on Mobile (<768px) -->
+    <nav class="app-nav" id="navTabs" role="tablist" aria-label="Main Navigation">
+      <button type="button" class="nav-tab active" role="tab" id="tab-ypt" aria-selected="true" aria-controls="view-ypt" data-view="ypt">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+        <span class="nav-label-full">YPT Screenshot &amp; Discipline</span>
+        <span class="nav-label-short">YPT</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="tab-syllabus" aria-selected="false" aria-controls="view-syllabus" data-view="syllabus">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span class="nav-label-full">ICAI Syllabus (4 Papers)</span>
+        <span class="nav-label-short">Syllabus</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="tab-mocks" aria-selected="false" aria-controls="view-mocks" data-view="mocks">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/><line x1="9" y1="11" x2="15" y2="11"/></svg>
+        <span class="nav-label-full">Mock Tests &amp; 40/50% Rules</span>
+        <span class="nav-label-short">Mocks</span>
+      </button>
+      <button type="button" class="nav-tab" role="tab" id="tab-analytics" aria-selected="false" aria-controls="view-analytics" data-view="analytics">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+        <span class="nav-label-full">Analytics &amp; Heatmap</span>
+        <span class="nav-label-short">Analytics</span>
+      </button>
+    </nav>
+
+    <!-- Main Workspace -->
+    <main class="app-main" id="appMain">
+      <!-- ==================== VIEW 1: YPT SCREENSHOT & DISCIPLINE ==================== -->
+      <section class="view-panel active" id="view-ypt" role="tabpanel" aria-labelledby="tab-ypt">
+        <div class="view-toolbar">
+          <div class="date-stepper">
+            <button type="button" class="btn btn-ghost btn-icon" id="logDatePrevBtn" aria-label="Previous day" title="Previous day">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <input type="date" id="logDateInput" class="input date-input tabular" aria-label="Select study log date" />
+            <button type="button" class="btn btn-ghost btn-icon" id="logDateNextBtn" aria-label="Next day" title="Next day">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm" id="logDateTodayBtn">Today</button>
+          </div>
+          <span class="muted-label" id="logDateLabel">Logging for Today</span>
+        </div>
+
+        <div class="ypt-grid">
+          <!-- Left Column: Screenshot OCR + Verification & Log Form -->
+          <div class="stack">
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">YPT Screenshot Reader</h2>
+                  <p class="card-desc">Upload, drag &amp; drop, or press <kbd>Ctrl</kbd>+<kbd>V</kbd> with a YPT timer screenshot.</p>
+                </div>
+                <span class="badge badge-slate" id="ocrEngineBadge">OCR Ready</span>
+              </div>
+
+              <div class="alert alert-amber hidden" id="ocrOfflineBanner" role="status">
+                OCR engine isn't loaded right now (offline or CDN blocked). Manual entry below works with zero interruption.
+              </div>
+
+              <div class="dropzone" id="ocrDropzone" tabindex="0" role="button" aria-label="Upload or paste YPT screenshot">
+                <input type="file" id="yptFileInput" accept="image/*" class="dropzone-input" />
+                <div class="dropzone-empty" id="ocrDropzoneEmpty">
+                  <div class="dropzone-icon-wrap">
+                    <svg class="icon icon-lg" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                  </div>
+                  <p class="dropzone-title">Upload or Paste YPT Screenshot</p>
+                  <p class="dropzone-sub">Tap to choose photo, drop image here, or paste from clipboard (PNG / JPG / WebP)</p>
+                </div>
+
+                <div class="ocr-preview-wrap hidden" id="ocrPreviewWrap">
+                  <img id="ocrPreviewImg" alt="Uploaded YPT screenshot preview" class="ocr-preview-img" />
+                  <div class="ocr-preview-meta">
+                    <span id="ocrPreviewName" class="ocr-file-name">screenshot.png</span>
+                    <button type="button" class="btn btn-ghost btn-sm" id="clearScreenshotBtn">Remove</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live OCR progress bar -->
+              <div class="ocr-progress-wrap hidden" id="ocrProgressWrap" aria-live="polite">
+                <div class="ocr-progress-head">
+                  <span id="ocrProgressLabel">Reading YPT timer...</span>
+                  <span id="ocrProgressPct" class="tabular">0%</span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill progress-emerald" id="ocrProgressFill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <!-- Detection status badge -->
+              <div class="ocr-status-wrap hidden" id="ocrStatusWrap" aria-live="polite">
+                <span class="badge" id="ocrStatusBadge"></span>
+              </div>
+
+              <details class="raw-ocr-details hidden" id="ocrRawDetails">
+                <summary>View extracted OCR text</summary>
+                <pre id="ocrRawText" class="raw-ocr-pre"></pre>
+              </details>
+            </article>
+
+            <!-- 1-Second Verification & Subject Split -->
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Verify &amp; Save Study Time</h2>
+                  <p class="card-desc">Fast total save or optional 4-paper split (auto-sums to total).</p>
+                </div>
+                <span class="badge badge-slate" id="logModeBadge">Total YPT Study Time</span>
+              </div>
+
+              <form id="studyLogForm" novalidate>
+                <div class="time-inputs-row">
+                  <div class="field">
+                    <label for="inputHours" class="label">Extracted Hours</label>
+                    <input type="number" id="inputHours" class="input input-xl tabular" min="0" max="18" step="1" value="0" inputmode="numeric" />
+                  </div>
+                  <div class="time-sep" aria-hidden="true">:</div>
+                  <div class="field">
+                    <label for="inputMinutes" class="label">Extracted Minutes</label>
+                    <input type="number" id="inputMinutes" class="input input-xl tabular" min="0" max="59" step="1" value="0" inputmode="numeric" />
+                  </div>
+                </div>
+
+                <div class="quick-chips" role="group" aria-label="Quick add study time">
+                  <button type="button" class="chip-btn" data-preset="add30">+30m</button>
+                  <button type="button" class="chip-btn" data-preset="add60">+1h</button>
+                  <button type="button" class="chip-btn" data-preset="goal9">Set 9h 00m</button>
+                  <button type="button" class="chip-btn" data-preset="zero">Clear</button>
+                </div>
+
+                <div class="subject-split-box">
+                  <div class="subject-split-head">
+                    <span class="label">Optional Subject Breakdown <span class="muted">(minutes)</span></span>
+                    <button type="button" class="btn-link" id="clearSplitBtn">Clear Split</button>
+                  </div>
+                  <div class="subject-split-grid">
+                    <div class="subj-field">
+                      <label for="subjP1" class="subj-label">P1 Accounting</label>
+                      <div class="subj-input-wrap">
+                        <input type="number" id="subjP1" class="input input-sm tabular subj-input" min="0" max="1080" step="1" placeholder="0" inputmode="numeric" data-paper="p1" />
+                        <span class="subj-fmt tabular" id="subjP1Fmt">0m</span>
+                      </div>
+                    </div>
+                    <div class="subj-field">
+                      <label for="subjP2" class="subj-label">P2 Business Laws</label>
+                      <div class="subj-input-wrap">
+                        <input type="number" id="subjP2" class="input input-sm tabular subj-input" min="0" max="1080" step="1" placeholder="0" inputmode="numeric" data-paper="p2" />
+                        <span class="subj-fmt tabular" id="subjP2Fmt">0m</span>
+                      </div>
+                    </div>
+                    <div class="subj-field">
+                      <label for="subjP3" class="subj-label">P3 Quant</label>
+                      <div class="subj-input-wrap">
+                        <input type="number" id="subjP3" class="input input-sm tabular subj-input" min="0" max="1080" step="1" placeholder="0" inputmode="numeric" data-paper="p3" />
+                        <span class="subj-fmt tabular" id="subjP3Fmt">0m</span>
+                      </div>
+                    </div>
+                    <div class="subj-field">
+                      <label for="subjP4" class="subj-label">P4 Economics</label>
+                      <div class="subj-input-wrap">
+                        <input type="number" id="subjP4" class="input input-sm tabular subj-input" min="0" max="1080" step="1" placeholder="0" inputmode="numeric" data-paper="p4" />
+                        <span class="subj-fmt tabular" id="subjP4Fmt">0m</span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="subj-footer">
+                    <span class="muted-label tabular" id="subjSumLabel">Split total: 0 min (optional — leave blank to save total only)</span>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label for="logNoteInput" class="label">Session Note <span class="muted">(optional)</span></label>
+                  <input type="text" id="logNoteInput" class="input" maxlength="160" placeholder="e.g., Completed BRS illustrations + 40 Quant MCQs" />
+                </div>
+
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary btn-block" id="saveLogBtn">
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+                    Save Daily Study Log
+                  </button>
+                </div>
+              </form>
+            </article>
+          </div>
+
+          <!-- Right Column: 9.00-Hour Discipline Engine + Streaks + Non-Negotiables -->
+          <div class="stack">
+            <article class="card discipline-card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">9.00-Hour Discipline Engine</h2>
+                  <p class="card-desc">Daily target: 540 focused minutes to hold the Iron Streak.</p>
+                </div>
+                <span class="badge badge-crimson" id="disciplineStatusPill">Under Target</span>
+              </div>
+
+              <div class="ring-container">
+                <svg class="progress-ring" viewBox="0 0 220 220" width="212" height="212" role="img" aria-label="Daily 540 minute progress ring">
+                  <circle class="ring-track" cx="110" cy="110" r="92" />
+                  <circle class="ring-progress" id="ringProgress" cx="110" cy="110" r="92" />
+                </svg>
+                <div class="ring-center">
+                  <span class="ring-value tabular" id="ringCenterTime">0 / 540</span>
+                  <span class="ring-unit">minutes logged</span>
+                  <span class="ring-hours tabular" id="ringCenterHours">0h 00m</span>
+                </div>
+              </div>
+
+              <div class="discipline-remaining">
+                <span class="badge badge-crimson tabular" id="ringRemainingBadge">540 min remaining</span>
+              </div>
+
+              <div class="progress-track progress-track-lg">
+                <div class="progress-fill progress-crimson" id="disciplineProgressBar" style="width: 0%;"></div>
+              </div>
+
+              <div class="streak-grid">
+                <div class="streak-stat">
+                  <span class="streak-kicker">Current Streak</span>
+                  <strong class="streak-num tabular text-emerald" id="statCurrentStreak">0</strong>
+                  <span class="streak-unit">days ≥ 9h</span>
+                </div>
+                <div class="streak-stat">
+                  <span class="streak-kicker">Best Streak</span>
+                  <strong class="streak-num tabular" id="statBestStreak">0</strong>
+                  <span class="streak-unit">days ≥ 9h</span>
+                </div>
+                <div class="streak-stat">
+                  <span class="streak-kicker">Total 9h+ Days</span>
+                  <strong class="streak-num tabular" id="statTotalPassDays">0</strong>
+                  <span class="streak-unit">achieved</span>
+                </div>
+              </div>
+              <p class="fine-print">Iron Streak rule: a day counts only at ≥ 540 min. Today remains open until midnight local time (IST).</p>
+            </article>
+
+            <article class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">Daily Discipline Non-Negotiables</h2>
+                  <p class="card-desc">Lock in the habits behind first-attempt CA Foundation clears.</p>
+                </div>
+                <span class="badge badge-slate tabular" id="checklistCountBadge">0 / 3</span>
+              </div>
+
+              <div class="checklist-group">
+                <label class="check-card" for="chkYptLocked">
+                  <input type="checkbox" id="chkYptLocked" class="check-input" />
+                  <span class="check-box" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>
+                  </span>
+                  <span class="check-copy">
+                    <span class="check-title">YPT Timer Locked All Day</span>
+                    <span class="check-sub">Distracting apps blocked inside Allowed Apps</span>
+                  </span>
+                </label>
+
+                <label class="check-card" for="chkHandwritten">
+                  <input type="checkbox" id="chkHandwritten" class="check-input" />
+                  <span class="check-box" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>
+                  </span>
+                  <span class="check-copy">
+                    <span class="check-title">Handwritten Practice Done</span>
+                    <span class="check-sub">Accounting formats, Law keywords, or Quant sums on paper</span>
+                  </span>
+                </label>
+
+                <label class="check-card" for="chkTargetsSet">
+                  <input type="checkbox" id="chkTargetsSet" class="check-input" />
+                  <span class="check-box" aria-hidden="true">
+                    <svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>
+                  </span>
+                  <span class="check-copy">
+                    <span class="check-title">Tomorrow's Targets Set</span>
+                    <span class="check-sub">Exact chapters and problem count written before sleep</span>
+                  </span>
+                </label>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: ICAI SYLLABUS ==================== -->
+      <section class="view-panel" id="view-syllabus" role="tabpanel" aria-labelledby="tab-syllabus">
+        <article class="card syllabus-summary-card">
+          <div class="syllabus-summary-top">
+            <div>
+              <h2 class="card-title">ICAI CA Foundation Syllabus (New Scheme)</h2>
+              <p class="card-desc">46 official chapters across 4 papers • 4 milestones per chapter (184 checkpoints).</p>
+            </div>
+            <div class="syllabus-overall-stat">
+              <strong class="tabular text-emerald" id="syllabusOverallPct">0.0%</strong>
+              <span class="muted-label tabular" id="syllabusOverallCount">0 / 184 completed</span>
+            </div>
+          </div>
+          <div class="progress-track progress-track-lg">
+            <div class="progress-fill progress-emerald" id="syllabusOverallBar" style="width: 0%;"></div>
+          </div>
+        </article>
+
+        <div class="filter-bar">
+          <div class="search-wrap">
+            <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="syllabusSearch" class="input input-sm search-input" placeholder="Search chapter (e.g., Contract Act, BRS, Probability)..." aria-label="Search syllabus chapters" />
+          </div>
+
+          <div class="filter-group">
+            <div class="pill-group" id="syllabusPaperFilter" role="group" aria-label="Filter by paper">
+              <button type="button" class="pill-btn active" data-paper="ALL">All</button>
+              <button type="button" class="pill-btn" data-paper="P1">P1</button>
+              <button type="button" class="pill-btn" data-paper="P2">P2</button>
+              <button type="button" class="pill-btn" data-paper="P3">P3</button>
+              <button type="button" class="pill-btn" data-paper="P4">P4</button>
+            </div>
+
+            <select id="syllabusConfidenceFilter" class="select select-sm" aria-label="Filter by confidence">
+              <option value="ALL">All Confidence</option>
+              <option value="weak">Weak</option>
+              <option value="moderate">Moderate</option>
+              <option value="ready">Exam-Ready</option>
+            </select>
+
+            <button type="button" class="btn btn-ghost btn-sm" id="expandAllPapersBtn">Expand All</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="collapseAllPapersBtn">Collapse All</button>
+          </div>
+        </div>
+
+        <div id="syllabusPapersContainer" class="stack"></div>
+      </section>
+
+      <!-- ==================== VIEW 3: MOCK TESTS & 40/50% RULES ==================== -->
+      <section class="view-panel" id="view-mocks" role="tabpanel" aria-labelledby="tab-mocks">
+        <!-- Aggregate Evaluator Card -->
+        <article class="card aggregate-card" id="aggregateCard">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">ICAI 40% / 50% Aggregate Evaluator</h2>
+              <p class="card-desc">Uses your latest mock score in each paper (P1–P4) against ICAI passing criteria.</p>
+            </div>
+            <span class="badge badge-slate" id="aggregateOverallBadge">0 / 4 Papers</span>
+          </div>
+
+          <div class="aggregate-grid" id="aggregateGrid"></div>
+
+          <div class="aggregate-footer">
+            <span id="aggregateSummaryText" class="muted-label">Log at least one mock test per paper to evaluate the 50% aggregate rule.</span>
+            <strong class="tabular" id="aggregatePctText">—</strong>
+          </div>
+        </article>
+
+        <div class="mocks-layout">
+          <!-- Log Mock Form -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Log Mock Test</h2>
+                <p class="card-desc">Automatic −0.25 negative marking for wrong answers in P3 &amp; P4.</p>
+              </div>
+            </div>
+
+            <form id="mockForm" novalidate>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="mockDate" class="label">Test Date</label>
+                  <input type="date" id="mockDate" class="input tabular" required />
+                </div>
+                <div class="field">
+                  <label for="mockType" class="label">Source / Type</label>
+                  <select id="mockType" class="select">
+                    <option value="ICAI MTP">ICAI MTP</option>
+                    <option value="ICAI RTP">ICAI RTP</option>
+                    <option value="Past Paper">Past Paper</option>
+                    <option value="Test Series">Test Series</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="mockPaper" class="label">Paper</label>
+                  <select id="mockPaper" class="select">
+                    <option value="P1">P1 — Accounting (Subjective)</option>
+                    <option value="P2">P2 — Business Laws (Subjective)</option>
+                    <option value="P3">P3 — Quant Aptitude (MCQ −0.25)</option>
+                    <option value="P4">P4 — Business Economics (MCQ −0.25)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="mockMaxMarks" class="label">Max Marks</label>
+                  <input type="number" id="mockMaxMarks" class="input tabular" min="10" max="200" step="1" value="100" required />
+                </div>
+              </div>
+
+              <!-- Subjective input for P1 / P2 -->
+              <div class="field" id="subjectiveScoreGroup">
+                <label for="mockRawMarks" class="label">Marks Scored</label>
+                <input type="number" id="mockRawMarks" class="input tabular" min="0" max="200" step="0.25" value="0" inputmode="decimal" />
+              </div>
+
+              <!-- MCQ negative marking inputs for P3 / P4 -->
+              <div class="mcq-group hidden" id="mcqScoreGroup">
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="mockCorrect" class="label">Correct (+1)</label>
+                    <input type="number" id="mockCorrect" class="input tabular" min="0" max="200" step="1" value="0" inputmode="numeric" />
+                  </div>
+                  <div class="field">
+                    <label for="mockWrong" class="label">Wrong (−0.25)</label>
+                    <input type="number" id="mockWrong" class="input tabular" min="0" max="200" step="1" value="0" inputmode="numeric" />
+                  </div>
+                </div>
+                <div class="mcq-calc-meta">
+                  <span class="tabular" id="mockUnattemptedDisplay">Unattempted: 100</span>
+                  <span class="tabular text-crimson" id="mockPenaltyDisplay">Deduction: −0.00</span>
+                </div>
+              </div>
+
+              <div class="mock-live-preview" id="mockLivePreview" aria-live="polite">
+                <div>
+                  <span class="muted-label">Projected Score</span>
+                  <strong class="tabular" id="mockPreviewScore">0.00 / 100 (0.0%)</strong>
+                </div>
+                <span class="badge badge-crimson" id="mockPreviewBadge">FAIL SUBJECT MIN</span>
+              </div>
+
+              <div class="field">
+                <label for="mockNotes" class="label">Mistakes / Takeaway <span class="muted">(optional)</span></label>
+                <input type="text" id="mockNotes" class="input" maxlength="160" placeholder="e.g., Silly calc errors in TVM; revise Section 124 Contract Act" />
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-block" id="saveMockBtn">Save Mock Result</button>
+            </form>
+          </article>
+
+          <!-- Mock History -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Mock Test History</h2>
+                <p class="card-desc">Track improvement across attempts.</p>
+              </div>
+              <div class="pill-group" id="mockFilterPills" role="group" aria-label="Filter mocks by paper">
+                <button type="button" class="pill-btn active" data-paper="ALL">All</button>
+                <button type="button" class="pill-btn" data-paper="P1">P1</button>
+                <button type="button" class="pill-btn" data-paper="P2">P2</button>
+                <button type="button" class="pill-btn" data-paper="P3">P3</button>
+                <button type="button" class="pill-btn" data-paper="P4">P4</button>
+              </div>
+            </div>
+
+            <div id="mockHistoryContainer" class="mock-history-list"></div>
+            <div id="mockEmptyState" class="empty-state">
+              <p>No mock tests logged yet.</p>
+              <span class="muted-label">Add your first MTP, RTP, or Past Paper to activate ICAI scoring evaluation.</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: ANALYTICS, HEATMAP & SHARE CARD ==================== -->
+      <section class="view-panel" id="view-analytics" role="tabpanel" aria-labelledby="tab-analytics">
+        <div class="kpi-strip">
+          <article class="kpi-card">
+            <span class="kpi-label">7-Day Average</span>
+            <strong class="kpi-val tabular" id="kpiAvg7">0.0h</strong>
+            <span class="kpi-sub">Target: 9.0h/day</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">30-Day Average</span>
+            <strong class="kpi-val tabular" id="kpiAvg30">0.0h</strong>
+            <span class="kpi-sub">Rolling consistency</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Total Logged</span>
+            <strong class="kpi-val tabular" id="kpiTotalHours">0.0h</strong>
+            <span class="kpi-sub">All recorded days</span>
+          </article>
+          <article class="kpi-card">
+            <span class="kpi-label">Best 9h+ Streak</span>
+            <strong class="kpi-val tabular text-emerald" id="kpiBestStreak">0d</strong>
+            <span class="kpi-sub">Consecutive ≥ 540m</span>
+          </article>
+        </div>
+
+        <!-- 90-Day Heatmap -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">90-Day Consistency Heatmap</h2>
+              <p class="card-desc" id="heatmapRangeLabel">Last 90 days ending today — tap any cell to inspect or edit.</p>
+            </div>
+            <div class="heatmap-legend" aria-label="Heatmap color scale">
+              <span class="legend-item"><span class="hm-swatch hm-0"></span>0m</span>
+              <span class="legend-item"><span class="hm-swatch hm-1"></span>1–359m</span>
+              <span class="legend-item"><span class="hm-swatch hm-2"></span>360–539m</span>
+              <span class="legend-item"><span class="hm-swatch hm-3"></span>540m+</span>
+            </div>
+          </div>
+
+          <div class="heatmap-scroll">
+            <div class="heatmap-grid" id="heatmapGrid" role="grid" aria-label="90-day study consistency heatmap"></div>
+          </div>
+
+          <div class="heatmap-detail" id="heatmapDetailCard" aria-live="polite">
+            <div class="hm-detail-main">
+              <div>
+                <strong id="heatmapDetailDate" class="tabular">Select a day</strong>
+                <span class="badge badge-slate" id="heatmapDetailStatus">—</span>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="heatmapEditDayBtn">Log / Edit This Day</button>
+            </div>
+            <div class="hm-detail-stats">
+              <span class="tabular" id="heatmapDetailTime">0h 00m (0 min)</span>
+              <span class="muted-label" id="heatmapDetailChecklist">Checklist: 0/3</span>
+              <span class="muted-label" id="heatmapDetailSubjects"></span>
+            </div>
+          </div>
+        </article>
+
+        <div class="analytics-split">
+          <!-- 14-Day Pure CSS Bar Chart -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Last 14 Days</h2>
+                <p class="card-desc">Daily hours vs dashed <span class="text-emerald">9.0h</span> target line.</p>
+              </div>
+              <span class="muted-label tabular" id="barChartScaleLabel">Scale: 0–12h</span>
+            </div>
+
+            <div class="bar-chart-wrap" id="barChartWrap">
+              <div class="bar-chart-plot">
+                <div class="bar-target-line" id="barChartTargetLine">
+                  <span class="bar-target-label" id="barChartTargetLabel">9.0h Target</span>
+                </div>
+                <div class="bar-chart-bars" id="barChartBars" role="img" aria-label="14-day study hours bar chart"></div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Subject Allocation -->
+          <article class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Time Allocation</h2>
+                <p class="card-desc">Cumulative subject split across all logged days.</p>
+              </div>
+            </div>
+            <div id="subjectDistContainer" class="dist-list"></div>
+          </article>
+        </div>
+
+        <!-- 1-Click Shareable PNG Card -->
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">YPT Study Group Share Card</h2>
+              <p class="card-desc">Generate a crisp dark-mode PNG snapshot of today's hours, streak &amp; syllabus %.</p>
+            </div>
+            <div class="share-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="generateShareCardBtn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Generate &amp; Download PNG
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm hidden" id="downloadShareCardBtn">Save Again</button>
+            </div>
+          </div>
+
+          <div class="share-preview-wrap" id="shareCardPreviewWrap">
+            <canvas id="shareCardCanvas" width="1080" height="1080" class="share-canvas" aria-label="Shareable dark-mode summary card preview"></canvas>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Settings / Reminders / Backup Modal -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 class="card-title" id="settingsModalTitle">Settings, Reminders &amp; Backup</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="closeSettingsBtn" aria-label="Close settings">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <section class="modal-section">
+          <h3 class="section-heading">Exam Target</h3>
+          <div class="field">
+            <label for="modalTargetExamDate" class="label">Target Exam Date (default 2027-06-20)</label>
+            <input type="date" id="modalTargetExamDate" class="input tabular" value="2027-06-20" />
+          </div>
+        </section>
+
+        <section class="modal-section">
+          <div class="section-head-inline">
+            <h3 class="section-heading">Web Notifications</h3>
+            <span class="badge badge-slate" id="notifPermBadge">Checking...</span>
+          </div>
+          <p class="muted-label">Works while the app tab or installed PWA stays open. For locked-screen phone alarms, download the .ics file below.</p>
+
+          <div class="form-row-2">
+            <div class="field">
+              <label for="morningReminderTime" class="label">Morning Start</label>
+              <input type="time" id="morningReminderTime" class="input tabular" value="06:00" />
+            </div>
+            <div class="field">
+              <label for="nightReminderTime" class="label">Upload YPT Screenshot</label>
+              <input type="time" id="nightReminderTime" class="input tabular" value="22:00" />
+            </div>
+          </div>
+
+          <label class="toggle-row" for="remindersEnabledToggle">
+            <span>Enable in-app daily reminder checks</span>
+            <input type="checkbox" id="remindersEnabledToggle" class="toggle-input" />
+          </label>
+
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="enableNotifBtn">Request Permission</button>
+            <button type="button" class="btn btn-primary btn-sm" id="testNotifBtn">Test Notification</button>
+          </div>
+        </section>
+
+        <section class="modal-section">
+          <h3 class="section-heading">Locked-Screen Phone Alarms</h3>
+          <p class="muted-label">Imports two daily recurring VALARM events into Google Calendar or Apple Calendar so alarms ring even when your phone screen is locked.</p>
+          <button type="button" class="btn btn-secondary btn-block" id="downloadIcsBtn">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Download Daily Phone Reminders (.ics)
+          </button>
+        </section>
+
+        <section class="modal-section">
+          <h3 class="section-heading">Backup &amp; Recovery</h3>
+          <p class="muted-label">All data stays locally on this device under key <code>ca_foundation_ypt_v1</code>.</p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-secondary btn-sm" id="modalExportBtn">Export Backup (.json)</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="modalImportBtn">Import Backup (.json)</button>
+          </div>
+          <div class="danger-zone">
+            <button type="button" class="btn btn-danger-outline btn-sm" id="resetDataBtn">Reset All Local Data</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
