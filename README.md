@@ -4,11 +4,14 @@ Offline-first CA Foundation tracker with YPT screenshot OCR, 9h+ Iron Streak dis
 
 ## Direct Android APK Download
 
-**[Download CA-Command-Center.apk (v1.0.0 — 198 KB)](https://github.com/lavhekary/ca-command-center/releases/download/v1.0.0/CA-Command-Center.apk)**
+- **[Direct Download: CA-Command-Center.apk (198 KB)](https://raw.githubusercontent.com/lavhekary/ca-command-center/main/CA-Command-Center.apk)**
+- **[Mobile Download Page](https://lavhekary.github.io/ca-command-center/download.html)**
+- **[Live Web App (PWA)](https://lavhekary.github.io/ca-command-center/)**
 
-- Tap the link above on your Android phone — Chrome downloads `CA-Command-Center.apk` straight to your Downloads tab.
-- Open the downloaded file in Chrome Downloads (or Files app).
-- Allow **"Install unknown apps"** if prompted, then tap **Install**.
+### How to Install on Android
+1. Tap the direct download link above — Chrome downloads `CA-Command-Center.apk` straight to your **Downloads** tab.
+2. Open the downloaded file in Chrome Downloads (or your Files app).
+3. Allow **"Install unknown apps"** if prompted, then tap **Install**.
 
 ### APK Details
 - **Package:** `com.cacommandcenter.app`
